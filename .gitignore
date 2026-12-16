@@ -1,0 +1,11 @@
+node_modules/
+.cache/
+.tools/
+tmp/
+*.log
+.env
+.venv/
+__pycache__/
+output/*.zip
+output/preview/
+slides/

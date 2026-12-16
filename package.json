@@ -1,0 +1,18 @@
+{
+  "name": "sd-stateless-balanceamento",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Laboratório de servidores stateless, Round Robin e tolerância a falhas - UFU",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/cluster.js",
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
+    "benchmark": "node scripts/benchmark.js",
+    "demo": "node scripts/demo.js",
+    "worker": "node src/worker.js",
+    "balancer": "node src/balancer.js",
+    "check": "node scripts/check.js",
+    "test:ui": "node scripts/verify-ui.js"
+  }
+}

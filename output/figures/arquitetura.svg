@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="490" height="175" preserveAspectRatio="xMinYMin meet" viewBox="0 0 490 175" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="490" height="175"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-175)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="64" width="105" height="62" rx="7" ry="7" style="stroke: rgb(85%,88%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,95%,96%); fill-rule: evenodd;"/>
+			<text x="20.195800781249993" y="100.0" style="font-family: SD-Bold; font-size: 9px;fill: rgb(7%,13%,22%); stroke:none;" transform="translate(0,200) scale(1,-1)">Cliente HTTP</text>
+			<text x="17.44189453125" y="85.0" style="font-family: SD; font-size: 7px;fill: rgb(32%,38%,46%); stroke:none;" transform="translate(0,170) scale(1,-1)">requisição completa</text>
+			<rect x="153" y="56" width="146" height="78" rx="7" ry="7" style="stroke: rgb(85%,88%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(88%,95%,91%); fill-rule: evenodd;"/>
+			<text x="178.556640625" y="100.0" style="font-family: SD-Bold; font-size: 9px;fill: rgb(7%,13%,22%); stroke:none;" transform="translate(0,200) scale(1,-1)">Balanceador :8080</text>
+			<text x="174.333984375" y="85.0" style="font-family: SD; font-size: 7px;fill: rgb(32%,38%,46%); stroke:none;" transform="translate(0,170) scale(1,-1)">Round Robin + health checks</text>
+			<rect x="355" y="122" width="130" height="44" rx="7" ry="7" style="stroke: rgb(85%,88%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,95%,96%); fill-rule: evenodd;"/>
+			<text x="402.2109375" y="149.0" style="font-family: SD-Bold; font-size: 9px;fill: rgb(7%,13%,22%); stroke:none;" transform="translate(0,298) scale(1,-1)">node-1</text>
+			<text x="367.705078125" y="134.0" style="font-family: SD; font-size: 7px;fill: rgb(32%,38%,46%); stroke:none;" transform="translate(0,268) scale(1,-1)">processo independente :3001</text>
+			<path d="M 327,144 L 355,144 Z" style="stroke: rgb(14%,46%,35%); stroke-linecap: butt; stroke-width: 1;"/>
+			<rect x="355" y="65" width="130" height="44" rx="7" ry="7" style="stroke: rgb(85%,88%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,95%,96%); fill-rule: evenodd;"/>
+			<text x="402.2109375" y="92.0" style="font-family: SD-Bold; font-size: 9px;fill: rgb(7%,13%,22%); stroke:none;" transform="translate(0,184) scale(1,-1)">node-2</text>
+			<text x="367.705078125" y="77.0" style="font-family: SD; font-size: 7px;fill: rgb(32%,38%,46%); stroke:none;" transform="translate(0,154) scale(1,-1)">processo independente :3002</text>
+			<path d="M 327,87 L 355,87 Z" style="stroke: rgb(14%,46%,35%); stroke-linecap: butt; stroke-width: 1;"/>
+			<rect x="355" y="8" width="130" height="44" rx="7" ry="7" style="stroke: rgb(85%,88%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,95%,96%); fill-rule: evenodd;"/>
+			<text x="402.2109375" y="35.0" style="font-family: SD-Bold; font-size: 9px;fill: rgb(7%,13%,22%); stroke:none;" transform="translate(0,70) scale(1,-1)">node-3</text>
+			<text x="367.705078125" y="20.0" style="font-family: SD; font-size: 7px;fill: rgb(32%,38%,46%); stroke:none;" transform="translate(0,40) scale(1,-1)">processo independente :3003</text>
+			<path d="M 327,30 L 355,30 Z" style="stroke: rgb(14%,46%,35%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 105,95 L 153,95 Z" style="stroke: rgb(14%,46%,35%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 299,95 L 327,95 Z" style="stroke: rgb(14%,46%,35%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 327,30 L 327,144 Z" style="stroke: rgb(14%,46%,35%); stroke-linecap: butt; stroke-width: 1;"/>
+		</g>
+	</g>
+</svg>

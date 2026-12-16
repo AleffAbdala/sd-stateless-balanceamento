@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Guia de apresentação · Sistemas Distribuídos</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.7 "Segoe UI", Arial, sans-serif; color: #243348; background: #f2f4f7; }
+    header, main, footer { max-width: 1000px; margin: auto; padding: 26px 34px; }
+    header { display: flex; flex-wrap: wrap; gap: 15px; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dde6; font-size: 13px; }
+    header strong { color: #16395c; }
+    a { color: #185c91; }
+    main { background: white; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 24px 0; font-size: 13px; }
+    h1 { font-size: clamp(27px, 4vw, 38px); line-height: 1.25; margin: 14px 0 22px; }
+    h2 { color: #16395c; font-size: 23px; line-height: 1.4; margin: 0 0 18px; }
+    h3 { font-size: 17px; margin: 24px 0 12px; }
+    section { padding: 28px 0; border-top: 1px solid #d5dde6; scroll-margin-top: 20px; }
+    p { margin: 12px 0; }
+    li { margin: 8px 0; }
+    .meta, .source { font-size: 13px; color: #5e6b7c; }
+    .note { border-left: 3px solid #4a789c; padding: 10px 17px; background: #eef4f8; font-size: 14px; }
+    code, pre { font-family: Consolas, monospace; }
+    code { background: #eef2f6; padding: 2px 5px; border-radius: 3px; font-size: .9em; }
+    pre { background: #eef2f6; padding: 18px; overflow-x: auto; font-size: 13px; line-height: 1.7; border: 1px solid #dce3eb; }
+    table { border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 14px; }
+    th, td { border-bottom: 1px solid #d5dde6; text-align: left; padding: 12px 10px; }
+    th { background: #eef2f6; font-weight: 600; }
+    .button { display: inline-block; border: 1px solid #b4c5d5; padding: 8px 13px; border-radius: 4px; text-decoration: none; font-size: 13px; background: white; cursor: pointer; color: #185c91; }
+    footer { font-size: 12px; color: #5e6b7c; }
+    @media (max-width: 650px) {
+      header, main, footer { padding: 22px 20px; }
+      body { font-size: 15px; }
+      h2 { font-size: 21px; }
+      table { font-size: 12px; }
+      th, td { padding: 10px 5px; }
+      pre { font-size: 11px; }
+    }
+    @media print {
+      body { background: white; font-size: 11pt; }
+      main, header, footer { max-width: none; padding: 12px; }
+      nav, .button { display: none; }
+      h2, h3 { break-after: avoid; }
+      table, pre, .note { break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+<header><strong>UFU / Faculdade de Computação</strong><span>Sistemas Distribuídos · 18/12/2026</span><a class="button" href="/">Abrir painel</a></header>
+<main>
+  <p class="meta">Guia de apresentação · duração sugerida: 10 a 12 minutos</p>
+  <h1>Servidores stateless com balanceamento de carga</h1>
+  <p class="meta">Professor: Dr. Diego Nunes Molinos</p>
+  <nav aria-label="Seções"><a href="#objetivo">Objetivo</a><a href="#arquitetura">Arquitetura</a><a href="#demonstracao">Demonstração</a><a href="#resultados">Resultados</a><a href="#limites">Conclusão</a></nav>
+
+  <section id="objetivo">
+    <h2>1. Objetivo e conceito de stateless</h2>
+    <p>Executar três instâncias independentes de um serviço HTTP/REST, distribuir as requisições com Round Robin e observar o que acontece quando uma instância falha.</p>
+    <p>Uma requisição contém todos os argumentos necessários. A instância não precisa recuperar uma sessão local de uma chamada anterior.</p>
+    <pre>POST /api/calculate
+{"operation":"sum","values":[10,20,30]}
+
+A → resultado 60
+B → resultado 60
+C → resultado 60</pre>
+    <p class="note">As conexões TCP, as filas e as métricas têm estado operacional. O serviço continua sem sessão local de cliente.</p>
+    <p class="source">Referência: capítulo 3 dos slides, páginas PDF 60–63.</p>
+  </section>
+
+  <section id="arquitetura">
+    <h2>2. Arquitetura e distribuição</h2>
+    <pre>Cliente → balanceador :8080 → A :3001
+                           → B :3002
+                           → C :3003</pre>
+    <p>São três processos com PIDs e memórias separados. O cliente usa uma única URL. O balanceador percorre o anel A → B → C e pula as instâncias indisponíveis.</p>
+    <p>O estado dos nós é verificado a cada 500 ms. Erros de conexão, timeout de 1.200 ms e respostas 5xx também permitem detectar falhas. Uma verificação bem-sucedida reintegra o nó.</p>
+    <p>GET e o cálculo puro permitem nova tentativa. Um POST arbitrário não é repetido automaticamente, pois poderia duplicar um efeito.</p>
+    <p class="source">Referências: capítulo 2, páginas PDF 26–27; capítulo 3, páginas PDF 66–67.</p>
+  </section>
+
+  <section id="demonstracao">
+    <h2>3. Demonstração ao vivo</h2>
+    <ol>
+      <li>Execute <code>npm start</code> e abra <a href="/">o painel</a>.</li>
+      <li>Envie 12 chamadas: mostre a distribuição <strong>4/4/4</strong>.</li>
+      <li>Clique em <strong>Desligar</strong> na instância B. O processo é encerrado de verdade.</li>
+      <li>Aguarde B ficar offline e envie 12 chamadas: mostre <strong>6/0/6</strong>.</li>
+      <li>Inicie B, aguarde online e repita: a distribuição volta a <strong>4/4/4</strong>.</li>
+    </ol>
+    <p>A alternativa <code>npm run demo</code> mostra os mesmos cenários no terminal e inclui o retorno HTTP 503 quando todos os servidores estão indisponíveis.</p>
+  </section>
+
+  <section id="resultados">
+    <h2>4. Método e resultados medidos</h2>
+    <p>Carga sintética de I/O: 30 ms por operação, até quatro operações simultâneas por instância. Cada cenário estável usa cinco rodadas de 240 chamadas, concorrência 24 e aquecimento de 36 chamadas.</p>
+    <!-- RESULTADOS:INICIO -->
+<table><thead><tr><th>Instâncias</th><th>Req/s (média)</th><th>p95 (média, ms)</th><th>Erros / chamadas</th></tr></thead><tbody><tr><td>1</td><td>106,6</td><td>243,9</td><td>0 / 1.200</td></tr><tr><td>2</td><td>212,9</td><td>125,7</td><td>0 / 1.200</td></tr><tr><td>3</td><td>321,7</td><td>84,3</td><td>0 / 1.200</td></tr></tbody></table><p>Dados de 03/12/2026: cinco rodadas por cenário. Com três instâncias, o throughput foi 3,02 vezes o de uma. A retirada de B reduziu a média em 33,8%.</p><p>Durante a falha sob tráfego: 600/600 sucessos, 0 erros e 8 chamadas com nova tentativa. Após o reinício, a distribuição voltou a 20/20/20.</p>
+<!-- RESULTADOS:FIM -->
+    <p><strong>Throughput:</strong> sucessos divididos pela duração da rodada. <strong>p95:</strong> latência até a qual ficam pelo menos 95% das conclusões da rodada; a tabela mostra a média desses p95.</p>
+    <p>A rodada de falha durante tráfego encerra B após 60 conclusões. Ela permite observar retries em chamadas que já estavam em andamento, além do cenário estável com apenas duas instâncias.</p>
+    <p class="source">Fonte: results/benchmark.json e results/benchmark.csv. Gráficos e análise detalhada estão no relatório técnico do pacote de entrega.</p>
+  </section>
+
+  <section id="limites">
+    <h2>5. Conclusão e limitações</h2>
+    <p>A independência entre chamadas permite trocar a instância que atende sem reconstruir sessão local. O experimento verifica a distribuição, a continuidade do atendimento após uma falha de processo e a recuperação.</p>
+    <ul>
+      <li>Todos os processos usam o mesmo computador: uma falha desse host afeta o conjunto.</li>
+      <li>O balanceador é um ponto único de falha.</li>
+      <li>O resultado vale para a carga sintética medida, não para qualquer aplicação.</li>
+      <li>Retry não garante execução exatamente uma vez. Escritas persistentes exigiriam idempotência e controle de consistência.</li>
+    </ul>
+    <p class="source">Referências: capítulo 3, páginas PDF 67–69; aula de Modelos de Consistência, páginas PDF 5–8.</p>
+  </section>
+
+  <section>
+    <h2>6. Validação e integrantes</h2>
+    <p><code>npm test</code> executa 13 testes, incluindo ordem do Round Robin, concorrência, timeout, falha, recuperação e três PIDs distintos. <code>npm run benchmark</code> reproduz as medições.</p>
+    <p class="meta">Davi Humberto Pena Chaves · Thiago dos Santos Duraes · Pedro Henrique da Silva Oliveira · Aleff Arantes Abdala Azevedo · Henrique Costa Fernandes de Sousa · Ana Roling Silvério.</p>
+    <button class="button" onclick="window.print()" type="button">Imprimir guia</button>
+  </section>
+</main>
+<footer>Material de apoio à apresentação. Os argumentos completos, referências e limitações estão no relatório técnico.</footer>
+</body>
+</html>

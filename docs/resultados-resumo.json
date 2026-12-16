@@ -1,0 +1,56 @@
+{
+  "measuredAt": "2026-12-03T14:26:40.176Z",
+  "groups": {
+    "uma": {
+      "throughput": 106.63705255268385,
+      "sd": 1.1008317401880012,
+      "p95": 243.85184000000018,
+      "p50": 222.37910000000016,
+      "mean": 215.05509241666672,
+      "errors": 0,
+      "requests": 1200,
+      "repeats": 5,
+      "distribution": {
+        "node-1": 1200,
+        "node-2": 0,
+        "node-3": 0
+      }
+    },
+    "tres": {
+      "throughput": 321.74948374830785,
+      "sd": 13.067129239014406,
+      "p95": 84.28984000000055,
+      "p50": 73.80921999999956,
+      "mean": 72.72728999999995,
+      "errors": 0,
+      "requests": 1200,
+      "repeats": 5,
+      "distribution": {
+        "node-1": 400,
+        "node-2": 400,
+        "node-3": 400
+      }
+    },
+    "duas": {
+      "throughput": 212.9385657684022,
+      "sd": 2.6387639023988045,
+      "p95": 125.69778000000005,
+      "p50": 109.37088000000003,
+      "mean": 108.68471491666665,
+      "errors": 0,
+      "requests": 1200,
+      "repeats": 5,
+      "distribution": {
+        "node-1": 600,
+        "node-2": 0,
+        "node-3": 600
+      }
+    }
+  },
+  "speedup": 3.0172390932255753,
+  "efficiencyRatio": 1.0057463644085252,
+  "throughputDropPercent": 33.81852138884058,
+  "measuredRequests": 4260,
+  "errors": 0,
+  "failureRetriedRequests": 8
+}

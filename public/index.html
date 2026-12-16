@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10131a"><title>Servidores stateless · Sistemas Distribuídos</title>
+  <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="/" aria-label="Início do trabalho">SD / UFU</a>
+  <div class="workspace-label">TRABALHO PRÁTICO</div>
+  <nav><a class="nav-item selected" href="#overview"><span>◫</span> Visão geral <i>01</i></a><a class="nav-item" href="#topology"><span>⌘</span> Topologia <i>02</i></a><a class="nav-item" href="#experiment"><span>↗</span> Experimentos <i>03</i></a><a class="nav-item" href="/presentation"><span>▻</span> Apresentação <i>↗</i></a></nav>
+  <div class="side-note"><div class="tiny-label">CONFIGURAÇÃO</div><p>3 processos HTTP<br>Seleção por Round Robin<br><strong>Sem sessão local</strong></p></div>
+  <div class="side-footer"><span class="university">UFU</span><div>Faculdade de Computação<br><span>Sistemas Distribuídos · 2026</span></div></div>
+</aside>
+<main id="overview">
+  <header class="topbar"><div><span class="breadcrumb">Sistemas Distribuídos</span><span class="slash">/</span> Demonstração</div><div class="live-pill"><span class="status-dot" id="connection-dot"></span><span id="connection">Conectando</span></div></header>
+  <section class="page-heading"><div><div class="eyebrow">BALANCEAMENTO DE CARGA</div><h1>Servidores stateless</h1><p>Round Robin com três processos HTTP independentes.</p></div><a href="/presentation" class="button secondary">Guia da apresentação <span>↗</span></a></section>
+  <section class="metrics-grid" aria-label="Métricas do balanceador">
+    <article class="metric"><div class="metric-label">Instâncias disponíveis <span>◉</span></div><div class="metric-value"><span id="available">—</span><small>/ 3</small></div><div class="metric-foot"><span class="mint">●</span> Health check a cada 500 ms</div></article>
+    <article class="metric"><div class="metric-label">Requisições atendidas <span>↗</span></div><div class="metric-value" id="requests">—</div><div class="metric-foot">Sucessos HTTP desde o início</div></article>
+    <article class="metric"><div class="metric-label">Latência p95 <span>◷</span></div><div class="metric-value"><span id="p95">—</span><small>ms</small></div><div class="metric-foot">Amostra móvel de até 5.000 chamadas</div></article>
+    <article class="metric"><div class="metric-label">Tentativas adicionais <span>⇄</span></div><div class="metric-value" id="retries">—</div><div class="metric-foot">Retries após falha de uma instância</div></article>
+  </section>
+  <section class="panel topology-panel" id="topology">
+    <div class="panel-header"><div><div class="eyebrow">ARQUITETURA</div><h2>Cliente, balanceador e instâncias</h2></div><span class="outline-pill"><span class="mint">●</span> Round Robin</span></div>
+    <div class="topology">
+      <div class="source-group"><div class="topology-icon">▣</div><strong>Cliente HTTP</strong><span>Requisições independentes</span><code id="entrypoint">localhost:8080</code></div>
+      <div class="connector"><span>HTTP</span><div class="line"><i></i></div></div>
+      <div class="balancer-box"><div class="tiny-label">PONTO DE ENTRADA</div><div class="balancer-symbol">⇄</div><strong>Balanceador</strong><span>Seleciona o próximo nó saudável</span><div class="sequence"><b>A</b><span>→</span><b>B</b><span>→</span><b>C</b><span>↻</span></div></div>
+      <div class="branch" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="nodes" id="nodes"></div>
+    </div>
+    <div class="topology-caption"><span>↳</span> O cliente carrega todo o contexto. Qualquer instância pode responder à próxima chamada.<span class="caption-end">SEM STICKY SESSIONS</span></div>
+  </section>
+  <div class="bottom-grid" id="experiment">
+    <section class="panel experiment-panel"><div class="panel-header"><div><div class="eyebrow">EXPERIMENTO</div><h2>Enviar requisições</h2></div></div>
+      <p class="muted">Gere tráfego real e observe qual instância atende. Depois, desligue um nó e repita o experimento.</p>
+      <form id="load-form"><label for="count">REQUISIÇÕES POR RODADA</label><div class="form-row"><select id="count"><option value="12">12 requisições</option><option value="60">60 requisições</option><option value="300">300 requisições</option></select><button class="button primary" id="run-button" type="submit">Disparar tráfego <span>↗</span></button></div></form>
+      <div class="result-box" id="result" role="status" aria-live="polite"><span class="result-symbol">⌁</span><div>Pronto para o primeiro experimento.<small>Concorrência: 12 · GET /api/work · I/O sintético de 30 ms</small></div></div>
+      <div class="distribution-heading"><span>DISTRIBUIÇÃO DA ÚLTIMA RODADA</span><span id="round-total">0 chamadas</span></div><div class="distribution" id="distribution"><span class="empty-bar"></span></div><div class="distribution-legend"><span><i class="color-a"></i> Nó A <b id="dist-a">0</b></span><span><i class="color-b"></i> Nó B <b id="dist-b">0</b></span><span><i class="color-c"></i> Nó C <b id="dist-c">0</b></span></div>
+    </section>
+    <section class="panel events-panel"><div class="panel-header"><div><div class="eyebrow">ACOMPANHAMENTO</div><h2>Registro de eventos</h2></div><span class="terminal-icon">&gt;_</span></div><div class="event-head"><span>HORÁRIO</span><span>EVENTO</span></div><div id="events" class="events" aria-live="polite"><div class="event-empty">Aguardando eventos do balanceador.</div></div><div class="events-footer"><span class="status-dot"></span> Atualização automática a cada segundo</div></section>
+  </div>
+  <footer class="page-footer"><span>UFU · Sistemas Distribuídos · 2026</span><span>Processos locais no mesmo computador</span></footer>
+</main>
+</body></html>

@@ -1,0 +1,5 @@
+﻿
+> sd-stateless-balanceamento@1.0.0 check
+> node scripts/check.js
+
+Sintaxe válida em 12 arquivos JavaScript.

@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-12-16T17:30:06.277Z",
+  "checks": [
+    "desktop 1440px",
+    "12 respostas distribuídas em 4/4/4",
+    "kill real pelo botão",
+    "12 respostas após falha, zero em B",
+    "reinício pelo botão",
+    "mobile 390px sem overflow",
+    "guia de apresentação sem overflow",
+    "nenhuma exceção JavaScript"
+  ],
+  "status": "passed"
+}

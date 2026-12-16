@@ -1,0 +1,33 @@
+name: sd-stateless
+x-worker: &worker
+  build: .
+  restart: unless-stopped
+  init: true
+  healthcheck:
+    test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+    interval: 2s
+    timeout: 1s
+    retries: 3
+services:
+  node-1:
+    <<: *worker
+    environment: { INSTANCE_ID: node-1, PORT: "3000", HOST: "0.0.0.0" }
+  node-2:
+    <<: *worker
+    environment: { INSTANCE_ID: node-2, PORT: "3000", HOST: "0.0.0.0" }
+  node-3:
+    <<: *worker
+    environment: { INSTANCE_ID: node-3, PORT: "3000", HOST: "0.0.0.0" }
+  balancer:
+    build: .
+    init: true
+    command: ["node", "src/balancer.js"]
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      PORT: "8080"
+      HOST: "0.0.0.0"
+      UPSTREAMS: http://node-1:3000,http://node-2:3000,http://node-3:3000
+    depends_on:
+      node-1: { condition: service_healthy }
+      node-2: { condition: service_healthy }
+      node-3: { condition: service_healthy }

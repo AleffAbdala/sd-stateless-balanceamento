@@ -1,0 +1,25 @@
+﻿
+> sd-stateless-balanceamento@1.0.0 test
+> node --test --test-concurrency=1 tests/*.test.js
+
+✔ Round Robin exato: A, B, C por três ciclos (125.579ms)
+✔ 90 chamadas concorrentes: distribuição uniforme sem perda (311.4769ms)
+✔ POST puro é independente da réplica, sem cookie de sessão (57.9321ms)
+✔ falha antes do próximo probe: retry na mesma chamada e remoção do nó (21.8289ms)
+✔ nenhuma instância saudável: 503 com Retry-After (19.2409ms)
+✔ health check periódico detecta falha e recuperação (87.8664ms)
+✔ upstream travado respeita timeout e permite failover (84.9178ms)
+✔ erro 5xx tenta outra réplica, erro 4xx não remove réplica (14.7879ms)
+✔ POST arbitrário não é repetido automaticamente (11.4261ms)
+✔ validação: JSON malformado, operação inválida, overflow e método (19.2804ms)
+✔ corpo maior que 64 KiB retorna 413 no proxy e no worker (30.5639ms)
+✔ painel, apresentação e métricas não entram na contagem da API (39.8317ms)
+✔ integração: três PIDs independentes, kill real e reinício sem sessão (1073.1701ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2053.994
