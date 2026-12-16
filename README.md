@@ -3,6 +3,8 @@
 Trabalho de Sistemas Distribuídos — UFU / Faculdade de Computação.  
 Professor: Dr. Diego Nunes Molinos · Avaliação: 18/12/2026.
 
+Repositório: [AleffAbdala/sd-stateless-balanceamento](https://github.com/AleffAbdala/sd-stateless-balanceamento).
+
 O projeto executa três servidores HTTP em processos separados e um balanceador Round Robin. Cada requisição contém os dados necessários para ser atendida por qualquer instância, sem sessão local. Quando um servidor falha, o balanceador encaminha as próximas chamadas aos demais.
 
 ## Executar
@@ -86,7 +88,7 @@ Invoke-RestMethod http://localhost:8080/metrics
 
 Limites: o balanceador é único; os processos compartilham o host; não há banco de dados nem escrita compartilhada. A fila, as métricas e o TCP têm estado operacional, mas não armazenam sessão de cliente. O controle de processos é apenas para uso local.
 
-Docker Compose é opcional (`docker compose up --build -d`). Não foi validado neste ambiente. A CI em `.github/` verifica Node 22/24 em Linux/Windows quando o código for publicado no GitHub.
+Docker Compose é opcional (`docker compose up --build -d`). Não foi validado neste ambiente. A [verificação automática no GitHub](https://github.com/AleffAbdala/sd-stateless-balanceamento/actions) executa os testes com Node 22/24 em Linux/Windows.
 
 ## Integrantes
 

@@ -2,6 +2,8 @@
 
 ## GitHub
 
+Repositório publicado: [AleffAbdala/sd-stateless-balanceamento](https://github.com/AleffAbdala/sd-stateless-balanceamento). Os arquivos estão disponíveis diretamente no repositório.
+
 Extraia **`output/entrega-sd.zip`** e publique o conteúdo extraído na raiz do repositório do grupo. Esse pacote contém código, testes, README, resultados, relatório e roteiro. Não envie apenas o ZIP como um arquivo dentro do repositório: o código precisa ficar navegável.
 
 O pacote exclui caches, bibliotecas usadas para gerar o PDF, capturas de revisão e slides originais da disciplina. A pasta local completa continua disponível para estudo.
@@ -35,7 +37,7 @@ Para a apresentação, execute `npm start` e abra `/presentation` e o painel em 
 ## Pendências do grupo
 
 1. Conferir os nomes e preencher as matrículas na capa antes da submissão.
-2. Publicar o repositório e conferir a CI. A publicação ainda não foi realizada nesta sessão.
+2. Conferir a verificação automática na aba Actions e compartilhar o link do repositório com o professor.
 3. Ensaiar no computador da apresentação, inclusive o caso de falha e as perguntas de arguição.
 
 As medições incluídas são de 03/12/2026. Se forem substituídas, atualize o relatório e o resumo da apresentação juntos. O gerador descrito em [gerar-relatorio.md](gerar-relatorio.md) atualiza os três.
