@@ -6,7 +6,7 @@ Repositório publicado: [AleffAbdala/sd-stateless-balanceamento](https://github.
 
 Extraia **`output/entrega-sd.zip`** e publique o conteúdo extraído na raiz do repositório do grupo. Esse pacote contém código, testes, README, resultados, relatório e roteiro. Não envie apenas o ZIP como um arquivo dentro do repositório: o código precisa ficar navegável.
 
-O pacote exclui caches, bibliotecas usadas para gerar o PDF, capturas de revisão e slides originais da disciplina. A pasta local completa continua disponível para estudo.
+O pacote inclui código, testes, dados das medições, relatório, guia de apresentação e arquivos necessários para reproduzir os resultados. Os materiais auxiliares locais ficam fora da entrega.
 
 Depois de publicar, confira se o README abre, se os links para o relatório e os dados funcionam e se a ação **Verificação** termina sem erros. Em outro computador com Node 22+, os comandos de reprodução são:
 

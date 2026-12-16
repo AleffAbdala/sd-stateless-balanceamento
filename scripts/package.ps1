@@ -3,9 +3,12 @@ $projectRoot = Split-Path -Parent $PSScriptRoot
 $delivery = Join-Path $projectRoot 'output\entrega-sd.zip'
 $archiveItems = @(
     'src', 'public', 'tests', 'scripts', 'docs', 'results',
-    '.github', 'README.md', 'CONTRIBUTING.md', 'package.json',
-    'package-lock.json', 'Dockerfile', 'compose.yaml', '.dockerignore',
+    '.github', 'README.md', 'package.json', 'package-lock.json',
     '.gitignore', '.gitattributes', 'output\pdf', 'output\figures'
+)
+$excludedFiles = @(
+    'output/figures/arquitetura.svg', 'output/figures/latencia.svg',
+    'output/figures/throughput.svg', 'results/check.txt', 'results/demo.txt'
 )
 $absoluteItems = $archiveItems | ForEach-Object { Join-Path $projectRoot $_ }
 foreach ($item in $absoluteItems) {
@@ -23,6 +26,7 @@ try {
         } else { Get-Item -LiteralPath $item -Force }
         foreach ($file in $files) {
             $relative = $file.FullName.Substring($projectRoot.Length + 1).Replace('\', '/')
+            if ($relative -in $excludedFiles) { continue }
             [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $file.FullName, $relative, [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null
         }
     }

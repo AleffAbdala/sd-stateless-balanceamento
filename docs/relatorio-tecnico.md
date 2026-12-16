@@ -150,7 +150,7 @@ npm run benchmark    # substitui os dados em results/
 
 O painel em http://localhost:8080 permite enviar chamadas, desligar B e reiniciá-la. A demonstração esperada é 4/4/4 com três instâncias, 6/0/6 após retirar B e retorno a 4/4/4 após a recuperação. /presentation reúne o guia com os resultados medidos.
 
-A verificação opcional npm run test:ui usa Chrome headless e cobre os botões, a distribuição e telas de 390 e 1.440 px. Os comandos nativos foram validados em Windows com Node 24. A CI foi configurada para Node 22/24 em Linux/Windows; Docker Compose é opcional e não foi executado neste ambiente.
+A verificação opcional npm run test:ui usa Chrome headless e cobre os botões, a distribuição e telas de 390 e 1.440 px. Os comandos nativos foram validados em Windows com Node 24. Os testes de sintaxe e de comportamento também passaram no GitHub com Node 22/24 em Linux/Windows.
 
 
 ## Limitações, conclusão e referências

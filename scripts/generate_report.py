@@ -260,7 +260,7 @@ PAGES = [
         ], [145, 345])),
         ('code', 'npm start            # inicia o painel e as instâncias\nnpm run check        # valida a sintaxe\nnpm test             # executa os 13 testes\nnpm run demo         # demonstra os cenários no terminal\nnpm run benchmark    # substitui os dados em results/'),
         ('p', 'O painel em http://localhost:8080 permite enviar chamadas, desligar B e reiniciá-la. A demonstração esperada é 4/4/4 com três instâncias, 6/0/6 após retirar B e retorno a 4/4/4 após a recuperação. /presentation reúne o guia com os resultados medidos.'),
-        ('p', 'A verificação opcional npm run test:ui usa Chrome headless e cobre os botões, a distribuição e telas de 390 e 1.440 px. Os comandos nativos foram validados em Windows com Node 24. A CI foi configurada para Node 22/24 em Linux/Windows; Docker Compose é opcional e não foi executado neste ambiente.'),
+        ('p', 'A verificação opcional npm run test:ui usa Chrome headless e cobre os botões, a distribuição e telas de 390 e 1.440 px. Os comandos nativos foram validados em Windows com Node 24. Os testes de sintaxe e de comportamento também passaram no GitHub com Node 22/24 em Linux/Windows.'),
     ]),
     ('7. CONCLUSÃO', 'Limitações, conclusão e referências', [
         ('p', 'O balanceador é um ponto único de falha, e os três processos compartilham o mesmo computador. A carga é sintética, as amostras são curtas e a ordem dos cenários é fixa. Timers, aquecimento e outros processos podem afetar os valores. Portanto, os resultados não devem ser extrapolados para CPU intensiva, rede WAN ou hosts independentes.'),

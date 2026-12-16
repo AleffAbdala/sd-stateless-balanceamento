@@ -20,4 +20,4 @@ Os nomes e as matrículas da capa ficam em `docs/equipe.json`. Preencha as matr�
 
 O PDF usa a fonte Verdana do Windows quando disponível e DejaVu Sans em Linux. Se nenhuma existir, usa Helvetica. Os dados e fontes estão explicitados no relatório. `scripts/render_report.py` produz imagens de conferência em `tmp/pdf-review/`; a revisão visual deve ser refeita após mudanças de conteúdo.
 
-Os arquivos de `results/` incluídos registram a execução local do projeto. O Compose é opcional e não foi executado neste ambiente, que não tem Docker instalado.
+Os arquivos de `results/` incluídos registram a execução local do projeto. A execução da aplicação usa apenas Node.js; o Python é necessário somente para gerar novamente o relatório.

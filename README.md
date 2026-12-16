@@ -88,7 +88,7 @@ Invoke-RestMethod http://localhost:8080/metrics
 
 Limites: o balanceador é único; os processos compartilham o host; não há banco de dados nem escrita compartilhada. A fila, as métricas e o TCP têm estado operacional, mas não armazenam sessão de cliente. O controle de processos é apenas para uso local.
 
-Docker Compose é opcional (`docker compose up --build -d`). Não foi validado neste ambiente. A [verificação automática no GitHub](https://github.com/AleffAbdala/sd-stateless-balanceamento/actions) executa os testes com Node 22/24 em Linux/Windows.
+A [verificação automática no GitHub](https://github.com/AleffAbdala/sd-stateless-balanceamento/actions) executa os testes com Node 22/24 em Linux/Windows.
 
 ## Integrantes
 

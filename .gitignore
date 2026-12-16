@@ -9,3 +9,12 @@ __pycache__/
 output/*.zip
 output/preview/
 slides/
+
+# Material auxiliar local, fora da entrega.
+/CONTRIBUTING.md
+/Dockerfile
+/compose.yaml
+/.dockerignore
+/output/figures/*.svg
+/results/check.txt
+/results/demo.txt

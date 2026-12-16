@@ -32,4 +32,4 @@
 
 **Qual é o maior limite de disponibilidade?** O balanceador é único e todos os processos locais compartilham um host. Uma evolução exigiria balanceadores redundantes, descoberta/configuração compartilhada e nós em máquinas diferentes.
 
-**O projeto é seguro para publicar como serviço?** É um laboratório local. O supervisor escuta em loopback e bloqueia comandos com origem cruzada, mas não oferece autenticação de administração de produção. O Compose não disponibiliza o controle de processos pelo painel.
+**O projeto é seguro para publicar como serviço?** É um laboratório local. O supervisor escuta em loopback e bloqueia comandos com origem cruzada, mas não oferece autenticação de administração de produção.
