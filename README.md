@@ -5,6 +5,8 @@ Professor: Dr. Diego Nunes Molinos · Avaliação: 18/12/2026.
 
 Repositório: [AleffAbdala/sd-stateless-balanceamento](https://github.com/AleffAbdala/sd-stateless-balanceamento).
 
+Entrega: relatório técnico e link do GitHub na tarefa do **Teams até 18/12/2026**. Conforme o comunicado do professor, a apresentação foi dispensada e suas notas serão redistribuídas entre o relatório e o artefato de software.
+
 O projeto executa três servidores HTTP em processos separados e um balanceador Round Robin. Cada requisição contém os dados necessários para ser atendida por qualquer instância, sem sessão local. Quando um servidor falha, o balanceador encaminha as próximas chamadas aos demais.
 
 ## Executar
