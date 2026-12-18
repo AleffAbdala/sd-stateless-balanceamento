@@ -1,14 +1,22 @@
-# O que entregar
+# Entrega do trabalho
 
-## GitHub
+Prazo informado na ficha: **18/12/2026**.
 
-Repositório publicado: [AleffAbdala/sd-stateless-balanceamento](https://github.com/AleffAbdala/sd-stateless-balanceamento). Os arquivos estão disponíveis diretamente no repositório.
+## Arquivos para entregar
 
-Extraia **`output/entrega-sd.zip`** e publique o conteúdo extraído na raiz do repositório do grupo. Esse pacote contém código, testes, README, resultados, relatório e roteiro. Não envie apenas o ZIP como um arquivo dentro do repositório: o código precisa ficar navegável.
+- Repositório: [AleffAbdala/sd-stateless-balanceamento](https://github.com/AleffAbdala/sd-stateless-balanceamento).
+- Relatório final: [PDF](../output/pdf/relatorio-tecnico.pdf).
+- Fonte editável: [Word](relatorio-tecnico.docx), acompanhada da [versão Markdown](relatorio-tecnico.md).
+- Evidências das medições: [CSV](../results/benchmark.csv) e [JSON com registros individuais](../results/benchmark.json).
 
-O pacote inclui código, testes, dados das medições, relatório, guia de apresentação e arquivos necessários para reproduzir os resultados. Os materiais auxiliares locais ficam fora da entrega.
+O README explica como executar e reproduzir os cenários. O código fica navegável no próprio repositório; não é necessário enviar um ZIP para consultar o trabalho. Use o canal de submissão definido pelo professor para entregar o link e o PDF.
 
-Depois de publicar, confira se o README abre, se os links para o relatório e os dados funcionam e se a ação **Verificação** termina sem erros. Em outro computador com Node 22+, os comandos de reprodução são:
+## Conferência final
+
+1. Verificar se nomes e matrículas coincidem entre Word, PDF, Markdown, `docs/equipe.json` e README.
+2. Abrir o PDF pelo link do README e conferir a paginação do sumário e das listas.
+3. Conferir a aprovação dos testes na aba Actions do GitHub.
+4. Para reprodução local, usar Node.js 22+ e os comandos abaixo.
 
 ```sh
 npm start
@@ -17,27 +25,15 @@ npm run demo
 npm run benchmark
 ```
 
-## Professor
+O benchmark substitui os dados locais em `results/`. Não execute o gerador antigo para atualizar o relatório: siga [gerar-relatorio.md](gerar-relatorio.md).
 
-Entregue o **relatório em `output/pdf/relatorio-tecnico.pdf`** e o **link do repositório**, conforme o canal definido na turma. Se o canal pedir um arquivo único, use `entrega-sd.zip`.
+## Critérios técnicos da ficha
 
-Para a apresentação, execute `npm start` e abra `/presentation` e o painel em duas abas. Use o [roteiro](roteiro-apresentacao.md) para ensaiar. O guia funciona localmente e pode ser impresso pelo navegador.
-
-## Conferência pela ficha
-
-| Critério | Peso | Onde verificar |
+| Critério | Peso original | Evidência |
 |---|---:|---|
-| Relatório técnico | 35% | PDF: fundamento, arquitetura, método, análise de throughput/latência e falhas |
-| Qualidade do GitHub | 15% | Código navegável, README, organização e CI |
-| Reprodutibilidade | 15% | Node 22+, comandos documentados, parâmetros e dados brutos |
-| Testes e exemplos | 15% | `npm test`, `npm run demo` e exemplos HTTP do README |
-| Material da apresentação | 10% | `/presentation`, resultados visíveis e roteiro |
-| Demonstração e arguição | 10% | Distribuição 4/4/4, falha 6/0/6, recuperação e explicação pelo grupo |
+| Relatório técnico | 35% | PDF e Word com fundamento, implementação, método, resultados e limitações |
+| Qualidade do GitHub | 15% | README, código organizado e verificação automática |
+| Reprodutibilidade | 15% | Comandos, ambiente, parâmetros e dados brutos |
+| Testes e exemplos | 15% | Suíte automatizada, demonstração pelo terminal e exemplos HTTP |
 
-## Pendências do grupo
-
-1. Conferir os nomes e preencher as matrículas na capa antes da submissão.
-2. Conferir a verificação automática na aba Actions e compartilhar o link do repositório com o professor.
-3. Ensaiar no computador da apresentação, inclusive o caso de falha e as perguntas de arguição.
-
-As medições incluídas são de 03/12/2026. Se forem substituídas, atualize o relatório e o resumo da apresentação juntos. O gerador descrito em [gerar-relatorio.md](gerar-relatorio.md) atualiza os três.
+Os pesos acima foram transcritos sem redistribuição; os critérios técnicos somam 80% da ficha original.

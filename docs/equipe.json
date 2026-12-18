@@ -1,10 +1,24 @@
 {
   "integrantes": [
-    { "nome": "Davi Humberto Pena Chaves", "matricula": "" },
-    { "nome": "Thiago dos Santos Duraes", "matricula": "" },
-    { "nome": "Pedro Henrique da Silva Oliveira", "matricula": "" },
-    { "nome": "Aleff Arantes Abdala Azevedo", "matricula": "" },
-    { "nome": "Henrique Costa Fernandes de Sousa", "matricula": "" },
-    { "nome": "Ana Roling Silvério", "matricula": "" }
+    {
+      "nome": "Aleff Arantes Abdala Azevedo",
+      "matricula": "12411BSI398"
+    },
+    {
+      "nome": "Ana Roling Silvério",
+      "matricula": "12021BSI248"
+    },
+    {
+      "nome": "Henrique Costa Fernandes de Sousa",
+      "matricula": "11821BSI263"
+    },
+    {
+      "nome": "Pedro Henrique da Silva Oliveira",
+      "matricula": "12521BSI235"
+    },
+    {
+      "nome": "Thiago dos Santos Duraes",
+      "matricula": "12411BSI339"
+    }
   ]
 }

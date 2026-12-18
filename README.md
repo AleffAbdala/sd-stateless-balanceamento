@@ -79,9 +79,9 @@ Invoke-RestMethod http://localhost:8080/metrics
 
 `/api/info` identifica o processo; `/api/work` simula I/O; `/api/calculate` aceita `sum`, `mean` e `max`. As respostas encaminhadas incluem `X-Instance-Id`, `X-Request-Id` e `X-Attempts`.
 
-## Relatório e apresentação
+## Relatório e documentação
 
-- [Relatório em PDF](output/pdf/relatorio-tecnico.pdf) e [fonte editável](docs/relatorio-tecnico.md).
+- [Relatório final em PDF](output/pdf/relatorio-tecnico.pdf), [Word editável](docs/relatorio-tecnico.docx) e [versão em Markdown](docs/relatorio-tecnico.md). O Word é a fonte principal da versão revisada.
 - [Como entregar](docs/entrega.md): arquivos para o GitHub e para o professor.
 - [Roteiro de apresentação](docs/roteiro-apresentacao.md) e [perguntas para a arguição](docs/arguicao.md).
 - [Metodologia](docs/metodologia.md) e [relação com os slides](docs/relacao-com-slides.md).
@@ -92,4 +92,10 @@ A [verificação automática no GitHub](https://github.com/AleffAbdala/sd-statel
 
 ## Integrantes
 
-Davi Humberto Pena Chaves; Thiago dos Santos Duraes; Pedro Henrique da Silva Oliveira; Aleff Arantes Abdala Azevedo; Henrique Costa Fernandes de Sousa; Ana Roling Silvério.
+| Integrante | Matrícula |
+|---|---|
+| Aleff Arantes Abdala Azevedo | 12411BSI398 |
+| Ana Roling Silvério | 12021BSI248 |
+| Henrique Costa Fernandes de Sousa | 11821BSI263 |
+| Pedro Henrique da Silva Oliveira | 12521BSI235 |
+| Thiago dos Santos Duraes | 12411BSI339 |

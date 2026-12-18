@@ -4,7 +4,6 @@ Tempo total sugerido: **10 a 12 minutos**. Abra o guia em `http://localhost:8080
 
 | Integrante | Tempo | O que mostrar e explicar |
 |---|---:|---|
-| Davi Humberto Pena Chaves | 1 min | Objetivo da ficha; uma URL e três instâncias |
 | Thiago dos Santos Duraes | 2 min | Stateless; exemplo do cálculo; diferença entre sessão e estado operacional |
 | Pedro Henrique da Silva Oliveira | 2 min | Anel A/B/C, cursor, verificações de saúde e retry seguro |
 | Aleff Arantes Abdala Azevedo | 3 min | Painel: 4/4/4, desligamento de B, 6/0/6, reinício e volta a 4/4/4 |
@@ -30,7 +29,7 @@ A tabela e os gráficos devem ser lidos junto com os parâmetros: espera de I/O 
 
 Throughput é o número de sucessos por segundo. O p95 descreve a cauda da latência; a tabela usa a média dos p95 das rodadas. A maior capacidade concorrente reduz a fila. Não atribuam esse ganho a um teste de CPU ou a três máquinas físicas.
 
-Os dados incluídos são de 03/12/2026. Se rodarem o benchmark novamente, os valores podem mudar. Para usar os novos valores na apresentação, atualizem também o relatório com `scripts/generate_report.py`.
+Os dados incluídos são de 03/12/2026. Se rodarem o benchmark novamente, os valores podem mudar. Para usar os novos valores, atualizem também o Word e o PDF conforme [gerar-relatorio.md](gerar-relatorio.md). O gerador antigo está desativado.
 
 ## O que todos devem conseguir responder
 
