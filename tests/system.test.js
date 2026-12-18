@@ -81,8 +81,15 @@ test('POST arbitrário não é repetido automaticamente', async t => {
   t.after(async () => { await close(app.server); await close(failing); await close(worker); });
   const r = await request(`${url}/api/mutate`, { method: 'POST', body: '{}' }); assert.equal(r.status, 503); assert.equal(r.headers['x-attempts'], '1'); assert.equal(app.snapshot().retries, 0);
 });
-test('validação: JSON malformado, operação inválida, overflow e método', async t => {
+test('validação: JSON nulo ou malformado, operação inválida, overflow e método', async t => {
   const app = await fixture(t);
+  for (const url of [app.urls[0], app.url]) {
+    const r = await request(url + '/api/calculate', { method: 'POST', body: 'null' });
+    assert.equal(r.status, 400);
+  }
+  assert.equal(app.snapshot().retries, 0);
+  assert.ok(app.snapshot().nodes.every(n => n.healthy));
+  assert.equal((await get(app.url)).status, 200);
   for (const body of ['{', JSON.stringify({ operation: 'delete', values: [1] }), JSON.stringify({ operation: 'sum', values: [1e308, 1e308] })]) {
     const r = await request(`${app.url}/api/calculate`, { method: 'POST', body }); assert.equal(r.status, 400);
   }
@@ -116,4 +123,7 @@ test('integração: três PIDs independentes, kill real e reinício sem sessão'
   assert.equal(ids.size, 3);
   const crossSite = await request(`${app.url}/admin/control`, { method: 'POST', headers: { origin: 'https://example.org' }, body: JSON.stringify({ id: 'node-1', action: 'stop' }) });
   assert.equal(crossSite.status, 403);
+  const invalid = await request(app.url + '/admin/control', { method: 'POST', body: 'null' });
+  assert.equal(invalid.status, 400);
+  assert.ok(app.snapshot().nodes.every(n => n.healthy));
 });

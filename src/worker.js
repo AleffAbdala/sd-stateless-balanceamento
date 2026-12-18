@@ -38,7 +38,7 @@ export function createWorker({ id = 'node-1', capacity = 4, serviceMs = 30 } = {
         } finally { release(); }
       }
       if (req.method === 'POST' && url.pathname === '/api/calculate') {
-        const { operation, values } = await readJson(req);
+        const { operation, values } = (await readJson(req)) ?? {};
         if (!['sum', 'mean', 'max'].includes(operation) || !Array.isArray(values) || !values.length || values.length > 1000 || !values.every(Number.isFinite)) {
           return json(res, 400, { error: 'Use operation sum, mean ou max e values com 1 a 1000 números finitos.' }, headers);
         }

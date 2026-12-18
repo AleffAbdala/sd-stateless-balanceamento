@@ -80,7 +80,7 @@ export function createBalancer({ upstreams, healthInterval = 500, timeout = 1200
         if (req.headers['sec-fetch-site'] === 'cross-site' || (req.headers.origin && req.headers.origin !== `http://${req.headers.host}`)) {
           return json(res, 403, { error: 'Origem não permitida.' });
         }
-        const { id, action } = await readJson(req);
+        const { id, action } = (await readJson(req)) ?? {};
         if (!nodes.some(n => n.id === id) || !['start', 'stop'].includes(action)) return json(res, 400, { error: 'Instância ou ação inválida.' });
         await control(id, action);
         await probe();
