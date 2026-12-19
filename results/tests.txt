@@ -1,20 +1,21 @@
-﻿
-> sd-stateless-balanceamento@1.0.0 test
-> node --test --test-concurrency=1 tests/*.test.js
+Execucao local apos o merge 8bd9b225bb667e44e514a41c013f98a1b6c8346a
+Data UTC: 2026-12-19T00:58:01.764131+00:00
+Ambiente: Windows, Node v24.15.0
+Comando: node --test --test-concurrency=1 --test-reporter=spec tests/system.test.js
 
-✔ Round Robin exato: A, B, C por três ciclos (35.0544ms)
-✔ 90 chamadas concorrentes: distribuição uniforme sem perda (177.0787ms)
-✔ POST puro é independente da réplica, sem cookie de sessão (18.3498ms)
-✔ falha antes do próximo probe: retry na mesma chamada e remoção do nó (6.241ms)
-✔ nenhuma instância saudável: 503 com Retry-After (9.069ms)
-✔ health check periódico detecta falha e recuperação (105.5693ms)
-✔ upstream travado respeita timeout e permite failover (79.9228ms)
-✔ erro 5xx tenta outra réplica, erro 4xx não remove réplica (5.6123ms)
-✔ POST arbitrário não é repetido automaticamente (4.4571ms)
-✔ validação: JSON malformado, operação inválida, overflow e método (7.2834ms)
-✔ corpo maior que 64 KiB retorna 413 no proxy e no worker (7.3008ms)
-✔ painel, apresentação e métricas não entram na contagem da API (11.2675ms)
-✔ integração: três PIDs independentes, kill real e reinício sem sessão (606.6219ms)
+✔ Round Robin exato: A, B, C por três ciclos (121.7847ms)
+✔ 90 chamadas concorrentes: distribuição uniforme sem perda (252.5265ms)
+✔ POST puro é independente da réplica, sem cookie de sessão (51.7687ms)
+✔ falha antes do próximo probe: retry na mesma chamada e remoção do nó (14.9815ms)
+✔ nenhuma instância saudável: 503 com Retry-After (16.3617ms)
+✔ health check periódico detecta falha e recuperação (118.3621ms)
+✔ upstream travado respeita timeout e permite failover (86.2447ms)
+✔ erro 5xx tenta outra réplica, erro 4xx não remove réplica (4.7794ms)
+✔ POST arbitrário não é repetido automaticamente (4.0323ms)
+✔ validação: JSON nulo ou malformado, operação inválida, overflow e método (10.4224ms)
+✔ corpo maior que 64 KiB retorna 413 no proxy e no worker (27.7158ms)
+✔ painel, apresentação e métricas não entram na contagem da API (14.9518ms)
+✔ integração: três PIDs independentes, kill real e reinício sem sessão (844.361ms)
 ℹ tests 13
 ℹ suites 0
 ℹ pass 13
@@ -22,4 +23,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1157.5471
+ℹ duration_ms 1759.1623
